@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import { useEffect, useState, useRef } from "react"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -22,6 +22,10 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const navRef = useRef<HTMLDivElement>(null)
+  const prefersReducedMotion = useReducedMotion()
+  const layoutTransition = prefersReducedMotion
+    ? { duration: 0 }
+    : { type: "spring" as const, stiffness: 260, damping: 28 }
 
   // Scroll detection to adapt navbar width (scrollY < 40px vs >= 40px)
   useEffect(() => {
@@ -78,41 +82,41 @@ export function Navbar() {
   }, [mobileMenuOpen])
 
   return (
-    <header className="fixed inset-x-0 top-3 sm:top-5 z-50 flex justify-center px-4 pointer-events-none">
+    <header className="fixed inset-x-0 top-2 sm:top-4 z-50 flex justify-center px-4 pointer-events-none">
       <motion.div
         ref={navRef}
         layout
-        transition={{ type: "spring", stiffness: 260, damping: 28 }}
+        transition={layoutTransition}
         className={cn(
-          "pointer-events-auto relative mx-auto flex flex-col items-center transition-all duration-300",
+          "pointer-events-auto relative mx-auto flex flex-col items-center transition-all duration-300 motion-reduce:transition-none",
           isScrolled
-            ? "w-full max-w-[640px]"
+            ? "w-full max-w-[640px] md:w-fit"
             : "w-full max-w-[1100px]"
         )}
       >
         {/* Floating Liquid Glass Pill */}
         <motion.div
           layout
-          transition={{ type: "spring", stiffness: 260, damping: 28 }}
+          transition={layoutTransition}
           className={cn(
-            "flex w-full items-center justify-between rounded-full border",
+            "flex w-full items-center justify-between rounded-full border md:grid md:grid-cols-[1fr_auto_1fr]",
             "border-[var(--glass-border)] bg-[var(--glass-bg)]",
             "[box-shadow:var(--glass-highlight),var(--glass-shadow)]",
             "dark:[box-shadow:var(--glass-highlight),0_12px_36px_rgba(0,0,0,0.7),0_0_24px_rgba(91,140,255,0.08)]",
             "backdrop-blur-[var(--glass-blur-mobile)] md:backdrop-blur-[var(--glass-blur)] backdrop-saturate-[180%]",
-            "transition-all duration-300",
+            "transition-all duration-300 motion-reduce:transition-none",
             isScrolled
-              ? "px-3 py-1.5 sm:px-4 sm:py-2"
-              : "px-4 py-2 sm:px-6 sm:py-2.5"
+              ? "px-3 py-1 sm:px-4 sm:py-1.5"
+              : "px-4 py-1.5 sm:px-6 sm:py-1.5"
           )}
         >
           {/* Logo / Initials (Left) */}
           <Link
             href="#hero"
-            className="group flex min-h-[38px] items-center rounded-full pr-1 text-[var(--text)] no-underline transition-transform hover:scale-[1.02] focus-visible:outline-none"
+            className="group flex min-h-8 items-center rounded-full pr-1 text-[var(--text)] no-underline transition-transform hover:scale-[1.02] focus-visible:outline-none"
             onClick={() => setMobileMenuOpen(false)}
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--primary)] text-[11px] font-bold text-white shadow-sm">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--primary)] text-[10px] font-bold text-white shadow-sm">
               {SITE_CONFIG.name
                 .split(" ")
                 .map((n) => n[0])
@@ -126,7 +130,11 @@ export function Navbar() {
                 marginLeft: isScrolled ? 0 : 10,
                 opacity: isScrolled ? 0 : 1,
               }}
-              transition={{ duration: 0.25, ease: "easeInOut" }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { type: "spring", stiffness: 300, damping: 30 }
+              }
               className="inline-block overflow-hidden whitespace-nowrap text-xs font-bold tracking-tight text-[var(--text)] no-underline"
             >
               {SITE_CONFIG.name}
@@ -136,7 +144,7 @@ export function Navbar() {
           {/* Desktop Nav Items (Center, Spacing adapts to scroll) */}
           <nav
             className={cn(
-              "hidden items-center md:flex transition-all duration-300",
+              "hidden items-center justify-center transition-all duration-300 motion-reduce:transition-none md:flex",
               isScrolled ? "gap-0.5 sm:gap-1" : "gap-1.5 sm:gap-2.5"
             )}
             aria-label="Main Navigation"
@@ -149,7 +157,7 @@ export function Navbar() {
                   href={item.href}
                   className={cn(
                     "relative flex min-h-[32px] items-center rounded-full text-[11px] sm:text-xs font-medium tracking-wide no-underline transition-colors duration-200",
-                    isScrolled ? "px-2.5 sm:px-3 py-1" : "px-3.5 py-1.5",
+                    isScrolled ? "px-2.5 sm:px-3 py-0.5" : "px-3.5 py-1",
                     isActive
                       ? "text-[var(--primary)] font-semibold"
                       : "text-[var(--text-muted)] hover:text-[var(--text)]"
@@ -160,7 +168,11 @@ export function Navbar() {
                     <motion.span
                       layoutId="activeNavPill"
                       className="absolute inset-0 -z-10 rounded-full bg-[var(--primary-soft)] border border-[var(--primary)]/25 shadow-xs"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 30 }
+                      }
                     />
                   )}
                 </Link>
@@ -169,8 +181,8 @@ export function Navbar() {
           </nav>
 
           {/* Actions: Theme Toggle & Mobile Menu (Right) */}
-          <div className="flex items-center gap-1.5">
-            <ThemeToggle className="h-8 w-8 sm:h-9 sm:w-9" />
+          <div className="flex items-center justify-end gap-1.5 md:justify-self-end">
+            <ThemeToggle className="h-8 w-8" />
 
             {/* Mobile Hamburger Button */}
             <button
@@ -179,7 +191,7 @@ export function Navbar() {
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
               className={cn(
-                "flex h-9 w-9 items-center justify-center rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg)]",
+                "flex h-8 w-8 items-center justify-center rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg)]",
                 "[box-shadow:var(--glass-highlight),var(--glass-shadow)]",
                 "text-[var(--text)] transition-all md:hidden",
                 "hover:bg-[var(--glass-bg-strong)] focus-visible:outline-none"
@@ -197,7 +209,11 @@ export function Navbar() {
               initial={{ opacity: 0, y: -10, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.2, ease: "easeOut" }
+              }
               className={cn(
                 "mt-2 w-full overflow-hidden rounded-2xl border border-[var(--glass-border-strong)]",
                 "bg-[var(--glass-bg-strong)] dark:bg-[var(--bg-elevated)]/95 [box-shadow:var(--glass-highlight),0_20px_45px_-10px_rgba(0,0,0,0.5)]",

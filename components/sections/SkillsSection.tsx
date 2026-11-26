@@ -8,13 +8,13 @@ import { cn } from "@/lib/utils"
 
 const toneStyles = {
   indigo: {
-    ring: "ring-[var(--primary)]/20 dark:ring-[var(--accent)]/20",
+    ring: "ring-[var(--primary)]/20 dark:ring-transparent",
   },
   amber: {
-    ring: "ring-[var(--accent)]/20",
+    ring: "ring-[var(--accent)]/20 dark:ring-transparent",
   },
   emerald: {
-    ring: "ring-[var(--primary)]/20 dark:ring-[var(--accent)]/20",
+    ring: "ring-[var(--primary)]/20 dark:ring-transparent",
   },
 } as const
 
@@ -47,15 +47,14 @@ export function SkillsSection() {
                   "[box-shadow:var(--glass-highlight),var(--glass-shadow)]",
                   "backdrop-blur-[var(--glass-blur-mobile)] md:backdrop-blur-[var(--glass-blur)]",
                   "backdrop-saturate-[180%] transition-all duration-300 hover:-translate-y-1",
+                  "hover:border-[var(--glass-border-hover)]",
                   "hover:[box-shadow:var(--glass-highlight),var(--glass-shadow-hover)]",
                   tone.ring
                 )}
               >
                 <div
                   className={cn(
-                    "mb-4 h-1.5 w-10 rounded-full bg-[var(--primary)]",
-                    "dark:bg-gradient-to-r dark:from-[var(--primary)]",
-                    "dark:to-[var(--accent)]"
+                    "mb-4 h-1.5 w-10 rounded-full bg-[var(--primary)]"
                   )}
                 />
                 <h3 className="text-lg font-bold text-[var(--text)]">

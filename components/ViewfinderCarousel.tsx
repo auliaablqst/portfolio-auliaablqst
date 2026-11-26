@@ -95,12 +95,6 @@ export function ViewfinderCarousel() {
         <span>ISO 400</span>
       </div>
 
-      {/* Center crosshair */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20 z-20">
-        <div className="h-6 w-px bg-[var(--text)]" />
-        <div className="absolute h-px w-6 bg-[var(--text)]" />
-      </div>
-
       {/* Bottom HUD */}
       <div className="pointer-events-none absolute inset-x-5 bottom-[3.75rem] flex items-center justify-between text-[9px] font-mono tracking-widest text-[var(--text-dim)] z-20">
         <span>F/2.8 · 1/250s</span>

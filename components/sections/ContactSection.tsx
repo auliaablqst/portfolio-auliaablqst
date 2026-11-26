@@ -34,19 +34,19 @@ const socialCards: SocialCard[] = [
     key: "whatsapp",
     label: "WhatsApp",
     Icon: FaWhatsapp,
-    hoverIconClass: "group-hover:text-[#25D366]",
+    hoverIconClass: "group-hover:text-[var(--social-whatsapp)]",
   },
   {
     key: "instagram",
     label: "Instagram",
     Icon: FaInstagram,
-    hoverIconClass: "group-hover:text-[#E4405F] dark:group-hover:text-[#FF6B9A]",
+    hoverIconClass: "group-hover:text-[var(--social-instagram)]",
   },
   {
     key: "linkedin",
     label: "LinkedIn",
     Icon: FaLinkedinIn,
-    hoverIconClass: "group-hover:text-[#0A66C2] dark:group-hover:text-[#70B7FF]",
+    hoverIconClass: "group-hover:text-[var(--social-linkedin)]",
   },
   {
     key: "email",
@@ -58,19 +58,19 @@ const socialCards: SocialCard[] = [
     key: "github",
     label: "GitHub",
     Icon: FaGithub,
-    hoverIconClass: "group-hover:text-[#181717] dark:group-hover:text-[#F0F6FC]",
+    hoverIconClass: "group-hover:text-[var(--social-github)]",
   },
   {
     key: "youtube",
     label: "YouTube",
     Icon: FaYoutube,
-    hoverIconClass: "group-hover:text-[#FF0000] dark:group-hover:text-[#FF6666]",
+    hoverIconClass: "group-hover:text-[var(--social-youtube)]",
   },
   {
     key: "behance",
     label: "Behance",
     Icon: FaBehance,
-    hoverIconClass: "group-hover:text-[#1769FF] dark:group-hover:text-[#78A8FF]",
+    hoverIconClass: "group-hover:text-[var(--social-behance)]",
   },
 ]
 
@@ -108,8 +108,7 @@ export function ContactSection() {
                 }}
                 className={cn(
                   "rounded-full bg-[var(--primary)] px-6 py-3.5 text-sm font-bold",
-                  "text-white shadow-[0_10px_25px_rgba(36,87,214,0.3)]",
-                  "dark:shadow-[0_10px_25px_rgba(91,140,255,0.35)]",
+                  "text-[var(--text-on-primary)] shadow-[var(--contact-button-shadow)]",
                   "hover:bg-[var(--primary-hover)]"
                 )}
               >
@@ -148,6 +147,7 @@ export function ContactSection() {
                     "border border-[var(--border)] bg-[var(--surface)] p-4",
                     "transition-all duration-200 hover:-translate-y-1",
                     "hover:border-[var(--primary)]/30 hover:shadow-sm",
+                    "dark:hover:border-[var(--glass-border-hover)] dark:hover:shadow-none",
                     "focus-visible:outline-none focus-visible:ring-2",
                     "focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2",
                     "focus-visible:ring-offset-[var(--bg)]"

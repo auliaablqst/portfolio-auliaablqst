@@ -1,20 +1,34 @@
 "use client"
 
-import { motion, useScroll, useTransform, useSpring } from "framer-motion"
-import { useSyncExternalStore } from "react"
+import { motion, useMotionValue, useSpring } from "framer-motion"
+import { useEffect, useState, useSyncExternalStore } from "react"
 
-// 96 deterministic stars generated once at module load (pure render, no Math.random during render)
-const DARK_STARS = Array.from({ length: 96 }, (_, i) => {
-  const x = (i * 37 + 13) % 100
-  const y = (i * 47 + 29) % 100
-  const size = i % 3 === 0 ? 2 : 1
-  const isLavender = i % 2 === 0
-  const color = isLavender ? "#C4B5FD" : "#E0E7FF"
-  const delay = (i * 0.12) % 4
-  const duration = 2.8 + ((i * 0.18) % 3)
-  const isMobileHidden = i >= 48 // Tampilkan 48 bintang di mobile, 96 di desktop
-  return { id: i, x, y, size, color, delay, duration, isMobileHidden }
+function seededRandom(seed: number) {
+  const value = Math.sin(seed * 78.233 + 12.9898) * 43758.5453
+  return value - Math.floor(value)
+}
+
+const STAR_SIZES = [1, 1.5, 2] as const
+const DARK_STARS = Array.from({ length: 70 }, (_, index) => {
+  const seed = index + 1
+  return {
+    id: index,
+    x: seededRandom(seed * 11) * 100,
+    y: seededRandom(seed * 17) * 100,
+    size: STAR_SIZES[Math.floor(seededRandom(seed * 23) * STAR_SIZES.length)] ?? 1,
+    duration: 2.5 + seededRandom(seed * 31) * 3.5,
+    delay: seededRandom(seed * 43) * 6,
+    isBright: index < 6,
+    sparkSize: 8 + seededRandom(seed * 53) * 4,
+  }
 })
+
+const SHOOTING_STAR = {
+  x: 5 + seededRandom(701) * 35,
+  y: 2 + seededRandom(709) * 20,
+  duration: 10 + seededRandom(719) * 8,
+  delay: seededRandom(727) * 8,
+}
 
 function subscribeTheme(callback: () => void) {
   if (typeof window === "undefined") return () => {}
@@ -50,139 +64,104 @@ function getServerSnapshot(): boolean {
 export function BackgroundBlobs() {
   const isDark = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerSnapshot)
   const reducedMotion = useSyncExternalStore(subscribeMotion, getMotionSnapshot, getServerSnapshot)
+  const [pageVisible, setPageVisible] = useState(true)
+  const [hasFinePointer, setHasFinePointer] = useState(false)
+  const [cursorVisible, setCursorVisible] = useState(false)
+  const cursorX = useMotionValue(-1000)
+  const cursorY = useMotionValue(-1000)
+  const smoothCursorX = useSpring(cursorX, { stiffness: 120, damping: 28, mass: 0.5 })
+  const smoothCursorY = useSpring(cursorY, { stiffness: 120, damping: 28, mass: 0.5 })
 
-  // Parallax scroll halus untuk bintang
-  const { scrollY } = useScroll()
-  const rawParallaxY = useTransform(scrollY, [0, 3000], [0, -90])
-  const parallaxY = useSpring(rawParallaxY, { stiffness: 100, damping: 30 })
+  useEffect(() => {
+    const updateVisibility = () => {
+      setPageVisible(document.visibilityState === "visible")
+    }
+
+    updateVisibility()
+    document.addEventListener("visibilitychange", updateVisibility)
+    return () => document.removeEventListener("visibilitychange", updateVisibility)
+  }, [])
+
+  useEffect(() => {
+    const finePointerQuery = window.matchMedia("(pointer: fine)")
+    const updatePointerCapability = () => setHasFinePointer(finePointerQuery.matches)
+
+    updatePointerCapability()
+    finePointerQuery.addEventListener("change", updatePointerCapability)
+    return () => finePointerQuery.removeEventListener("change", updatePointerCapability)
+  }, [])
+
+  useEffect(() => {
+    if (!isDark || reducedMotion || !hasFinePointer) {
+      return
+    }
+
+    const updateCursor = (event: MouseEvent) => {
+      cursorX.set(event.clientX)
+      cursorY.set(event.clientY)
+      setCursorVisible(true)
+    }
+
+    window.addEventListener("mousemove", updateCursor, { passive: true })
+    return () => window.removeEventListener("mousemove", updateCursor)
+  }, [cursorX, cursorY, hasFinePointer, isDark, reducedMotion])
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      className={`pointer-events-none fixed inset-0 -z-10 overflow-hidden ${pageVisible ? "" : "dark-background-layer--paused"}`}
       aria-hidden="true"
     >
       {isDark ? (
         <>
-          {/* Dark Mode: Deep Ink-Navy Canvas (#05081A) dengan Glow Minimalis (0.12-0.18) */}
-          {/* 1. Subtle Lavender Glow Orb */}
-          <motion.div
-            className="absolute -top-24 left-1/4 h-80 w-80 md:h-[34rem] md:w-[34rem] rounded-full bg-[#A78BFA] opacity-16 blur-[70px] md:blur-[120px]"
-            animate={
-              reducedMotion
-                ? undefined
-                : {
-                    x: [0, 40, 0],
-                    y: [0, -30, 0],
-                    scale: [1, 1.04, 1],
-                  }
-            }
-            transition={{
-              duration: 26,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
+          <div
+            className="absolute inset-x-0 top-0 h-[55vh]"
+            style={{ background: "var(--dark-page-highlight)" }}
           />
-
-          {/* 2. Deep Royal Blue Glow Orb */}
-          <motion.div
-            className="absolute top-1/3 right-6 md:right-1/6 h-72 w-72 md:h-[32rem] md:w-[32rem] rounded-full bg-[#2457D6] opacity-18 blur-[70px] md:blur-[120px]"
-            animate={
-              reducedMotion
-                ? undefined
-                : {
-                    x: [0, -35, 0],
-                    y: [0, 25, 0],
-                    scale: [1, 1.05, 1],
-                  }
-            }
-            transition={{
-              duration: 29,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-
-          {/* 3. Deep Navy-Violet Accent */}
-          <motion.div
-            className="absolute -bottom-10 left-1/3 h-80 w-80 md:h-[30rem] md:w-[30rem] rounded-full bg-[#6D4BC3] opacity-14 blur-[70px] md:blur-[120px]"
-            animate={
-              reducedMotion
-                ? undefined
-                : {
-                    x: [0, 30, 0],
-                    y: [0, -20, 0],
-                    scale: [1, 1.03, 1],
-                  }
-            }
-            transition={{
-              duration: 25,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-
-          {/* Twinkling Starfield dengan Parallax Scroll */}
-          <motion.div
-            className="absolute inset-0"
-            style={{ y: reducedMotion ? 0 : parallaxY }}
-          >
+          <div className="absolute inset-0">
             {DARK_STARS.map((star) => (
-              <motion.div
+              <span
                 key={star.id}
-                className={`absolute rounded-full ${star.isMobileHidden ? "hidden sm:block" : "block"}`}
+                className={[
+                  "dark-background-star",
+                  star.isBright && "dark-background-star--spark",
+                  star.id >= 35 && "dark-background-star--desktop-only",
+                  reducedMotion && "dark-background-star--static",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
                 style={{
                   left: `${star.x}%`,
                   top: `${star.y}%`,
-                  width: `${star.size}px`,
-                  height: `${star.size}px`,
-                  backgroundColor: star.color,
-                }}
-                animate={
-                  reducedMotion
-                    ? { opacity: 0.5 }
-                    : {
-                        opacity: [0.15, 0.9, 0.15],
-                        scale: star.size > 1 ? [0.8, 1.25, 0.8] : [0.9, 1.1, 0.9],
-                      }
-                }
-                transition={{
-                  duration: star.duration,
-                  delay: star.delay,
-                  repeat: Infinity,
-                  ease: "easeInOut",
+                  width: `${star.isBright ? star.sparkSize : star.size}px`,
+                  height: `${star.isBright ? star.sparkSize : star.size}px`,
+                  animationDuration: `${star.isBright ? 4 + seededRandom((star.id + 1) * 61) * 3 : star.duration}s`,
+                  animationDelay: `${star.delay}s`,
                 }}
               />
             ))}
-
-            {/* Bintang Jatuh Tipis (Shooting Star) setiap ~10 detik */}
-            {!reducedMotion && (
-              <motion.div
-                className="absolute h-px w-28 bg-gradient-to-r from-transparent via-[#E0E7FF] to-transparent shadow-[0_0_8px_#C4B5FD]"
-                initial={{ x: "-15vw", y: "10vh", opacity: 0, rotate: -25 }}
-                animate={{
-                  x: ["-15vw", "115vw"],
-                  y: ["10vh", "80vh"],
-                  opacity: [0, 0.9, 0],
-                }}
-                transition={{
-                  duration: 1.4,
-                  repeat: Infinity,
-                  repeatDelay: 10,
-                  ease: "easeOut",
-                }}
-              />
-            )}
-          </motion.div>
-
-          {/* Micro Grain Texture */}
-          <div
-            className="absolute inset-0 opacity-12"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle, rgba(167, 139, 250, 0.16) 1px, transparent 1px)",
-              backgroundSize: "28px 28px",
-            }}
-          />
+          </div>
+          {!reducedMotion && (
+            <span
+              className="dark-shooting-star"
+              style={{
+                left: `${SHOOTING_STAR.x}%`,
+                top: `${SHOOTING_STAR.y}%`,
+                animationDuration: `${SHOOTING_STAR.duration}s`,
+                animationDelay: `${SHOOTING_STAR.delay}s`,
+              }}
+            />
+          )}
+          {!reducedMotion && hasFinePointer && cursorVisible && (
+            <motion.div
+              className="dark-cursor-light"
+              style={{
+                x: smoothCursorX,
+                y: smoothCursorY,
+                translateX: "-50%",
+                translateY: "-50%",
+              }}
+            />
+          )}
         </>
       ) : (
         <>

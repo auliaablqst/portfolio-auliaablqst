@@ -130,7 +130,7 @@ export function VideoCard({ video }: VideoCardProps) {
           <div
             className={cn(
               "absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,color-mix(in_srgb,var(--primary)_55%,transparent),transparent_58%),linear-gradient(135deg,color-mix(in_srgb,var(--text)_94%,var(--primary)_6%),color-mix(in_srgb,var(--text)_68%,var(--primary)_32%))]",
-              "dark:bg-[radial-gradient(ellipse_at_75%_25%,color-mix(in_srgb,var(--primary)_55%,transparent),transparent_58%),linear-gradient(135deg,color-mix(in_srgb,var(--bg)_90%,var(--primary)_10%),color-mix(in_srgb,var(--bg)_62%,var(--primary)_38%))]",
+              "dark:bg-[var(--video-poster-bg)]",
               "transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             )}
           >

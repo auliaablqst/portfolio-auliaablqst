@@ -30,16 +30,16 @@ export interface SkillGroup {
 
 const toneStyles = {
   indigo: {
-    dot: "bg-[var(--primary)] dark:bg-[var(--accent)]",
-    ring: "ring-[var(--primary)]/20 dark:ring-[var(--accent)]/20",
+    dot: "bg-[var(--primary)]",
+    ring: "ring-[var(--primary)]/20 dark:ring-transparent",
   },
   amber: {
-    dot: "bg-[var(--accent)]",
-    ring: "ring-[var(--accent)]/20",
+    dot: "bg-[var(--accent)] dark:bg-[var(--text-dim)]",
+    ring: "ring-[var(--accent)]/20 dark:ring-transparent",
   },
   emerald: {
-    dot: "bg-[var(--primary)] dark:bg-[var(--accent-soft)]",
-    ring: "ring-[var(--primary)]/20 dark:ring-[var(--accent)]/20",
+    dot: "bg-[var(--primary)]",
+    ring: "ring-[var(--primary)]/20 dark:ring-transparent",
   },
 } satisfies Record<Tone, { dot: string; ring: string }>
 
@@ -81,9 +81,9 @@ export function SectionHeading({
 
 export function MetricTile({ metric }: Readonly<{ metric: HeroMetric }>) {
   return (
-    <div className="group relative rounded-2xl md:rounded-3xl border border-[var(--glass-border)] bg-[var(--glass-bg)] p-5 [box-shadow:var(--glass-highlight),var(--glass-shadow)] backdrop-blur-[var(--glass-blur-mobile)] md:backdrop-blur-[var(--glass-blur)] backdrop-saturate-[180%] transition-all duration-300 hover:-translate-y-1 hover:[box-shadow:var(--glass-highlight),var(--glass-shadow-hover)] dark:hover:shadow-[0_0_25px_rgba(91,140,255,0.2)]">
-      <div className="mb-4 h-1.5 w-10 rounded-full bg-[var(--primary)] dark:bg-gradient-to-r dark:from-[var(--primary)] dark:to-[var(--accent)]" />
-      <div className="text-3xl font-extrabold tracking-tight text-[var(--primary)] dark:text-[#7FA3FF] md:text-4xl">
+    <div className="group relative rounded-2xl md:rounded-3xl border border-[var(--glass-border)] bg-[var(--glass-bg)] p-5 [box-shadow:var(--glass-highlight),var(--glass-shadow)] backdrop-blur-[var(--glass-blur-mobile)] md:backdrop-blur-[var(--glass-blur)] backdrop-saturate-[180%] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--glass-border-hover)] hover:[box-shadow:var(--glass-highlight),var(--glass-shadow-hover)]">
+      <div className="mb-4 h-1.5 w-10 rounded-full bg-[var(--primary)]" />
+      <div className="text-3xl font-extrabold tracking-tight text-[var(--primary)] md:text-4xl">
         {metric.value}
       </div>
       <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)]">
@@ -141,11 +141,11 @@ export function SkillBadgeGrid({ groups }: Readonly<{ groups: SkillGroup[] }>) {
               "relative rounded-2xl md:rounded-3xl border border-[var(--glass-border)] bg-[var(--glass-bg)] p-6",
               "[box-shadow:var(--glass-highlight),var(--glass-shadow)]",
               "backdrop-blur-[var(--glass-blur-mobile)] md:backdrop-blur-[var(--glass-blur)] backdrop-saturate-[180%]",
-              "transition-all duration-300 hover:-translate-y-1 hover:[box-shadow:var(--glass-highlight),var(--glass-shadow-hover)] dark:hover:shadow-[0_0_30px_rgba(91,140,255,0.18)]",
+              "transition-all duration-300 hover:-translate-y-1 hover:border-[var(--glass-border-hover)] hover:[box-shadow:var(--glass-highlight),var(--glass-shadow-hover)]",
               tone.ring
             )}
           >
-            <div className="mb-4 h-1.5 w-10 rounded-full bg-[var(--primary)] dark:bg-gradient-to-r dark:from-[var(--primary)] dark:to-[var(--accent)]" />
+            <div className="mb-4 h-1.5 w-10 rounded-full bg-[var(--primary)]" />
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-[10px] font-mono font-semibold uppercase tracking-[0.24em] text-[var(--text-dim)]">
@@ -155,12 +155,11 @@ export function SkillBadgeGrid({ groups }: Readonly<{ groups: SkillGroup[] }>) {
               </div>
               <span className={cn("h-3 w-3 rounded-full", tone.dot)} />
             </div>
-            {/* Lavender-tinted chips in dark mode */}
             <div className="mt-5 flex flex-wrap gap-2">
               {group.items.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] dark:bg-[rgba(167,139,250,0.12)] dark:border-[rgba(167,139,250,0.25)] dark:text-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)]/40"
+                  className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)]/40"
                 >
                   {item}
                 </span>
@@ -177,7 +176,7 @@ export function ProjectLink({ href, label }: Readonly<{ href: string; label: str
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-2 text-sm font-bold text-[var(--primary)] dark:text-[#7FA3FF] no-underline transition-colors hover:opacity-85"
+      className="inline-flex items-center gap-2 text-sm font-bold text-[var(--primary)] no-underline transition-colors hover:opacity-85"
     >
       <span>{label}</span>
       <ArrowUpRight className="h-4 w-4" />

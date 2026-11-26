@@ -102,7 +102,6 @@ export function Navbar() {
             "flex w-full items-center justify-between rounded-full border md:grid md:grid-cols-[1fr_auto_1fr]",
             "border-[var(--glass-border)] bg-[var(--glass-bg)]",
             "[box-shadow:var(--glass-highlight),var(--glass-shadow)]",
-            "dark:[box-shadow:var(--glass-highlight),0_12px_36px_rgba(0,0,0,0.7),0_0_24px_rgba(91,140,255,0.08)]",
             "backdrop-blur-[var(--glass-blur-mobile)] md:backdrop-blur-[var(--glass-blur)] backdrop-saturate-[180%]",
             "transition-all duration-300 motion-reduce:transition-none",
             isScrolled
@@ -116,7 +115,7 @@ export function Navbar() {
             className="group flex min-h-8 items-center rounded-full pr-1 text-[var(--text)] no-underline transition-transform hover:scale-[1.02] focus-visible:outline-none"
             onClick={() => setMobileMenuOpen(false)}
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--primary)] text-[10px] font-bold text-white shadow-sm">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--primary)] text-[10px] font-bold text-[var(--text-on-primary)] shadow-sm">
               {SITE_CONFIG.name
                 .split(" ")
                 .map((n) => n[0])
@@ -216,7 +215,7 @@ export function Navbar() {
               }
               className={cn(
                 "mt-2 w-full overflow-hidden rounded-2xl border border-[var(--glass-border-strong)]",
-                "bg-[var(--glass-bg-strong)] dark:bg-[var(--bg-elevated)]/95 [box-shadow:var(--glass-highlight),0_20px_45px_-10px_rgba(0,0,0,0.5)]",
+                "bg-[var(--glass-bg-strong)] dark:bg-[var(--bg-elevated)]/95 [box-shadow:var(--glass-highlight),var(--nav-drawer-shadow)]",
                 "backdrop-blur-[var(--glass-blur)] backdrop-saturate-[180%] p-2 md:hidden"
               )}
             >

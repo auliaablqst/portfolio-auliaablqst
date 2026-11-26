@@ -37,7 +37,7 @@ export function GlassCard({
         "transition-colors duration-300",
         variantClasses[variant],
         hover &&
-          "transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:[box-shadow:var(--glass-highlight),var(--glass-shadow-hover)]",
+          "transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[var(--glass-border-hover)] hover:[box-shadow:var(--glass-highlight),var(--glass-shadow-hover)]",
         className
       )}
       whileHover={
@@ -55,8 +55,7 @@ export function GlassCard({
         <div
           className="pointer-events-none absolute inset-0 rounded-2xl md:rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           style={{
-            background:
-              "linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.05) 40%, transparent 100%)",
+            background: "var(--glass-sheen)",
           }}
           aria-hidden="true"
         />

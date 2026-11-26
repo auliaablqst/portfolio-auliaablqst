@@ -49,7 +49,8 @@ function TiltProjectCard({ project }: Readonly<{ project: ProjectItem }>) {
         "bg-[var(--glass-bg)] [box-shadow:var(--glass-highlight),var(--glass-shadow)]",
         "backdrop-blur-[var(--glass-blur-mobile)] md:rounded-3xl",
         "md:backdrop-blur-[var(--glass-blur)] backdrop-saturate-[180%]",
-        "transition-all duration-300 hover:[box-shadow:var(--glass-highlight),var(--glass-shadow-hover)]"
+        "transition-all duration-300 hover:border-[var(--glass-border-hover)]",
+        "hover:[box-shadow:var(--glass-highlight),var(--glass-shadow-hover)]"
       )}
     >
       <div className="grid gap-0 lg:grid-cols-[1.15fr_0.85fr]">
@@ -58,14 +59,14 @@ function TiltProjectCard({ project }: Readonly<{ project: ProjectItem }>) {
             <div
               className={cn(
                 "flex items-center justify-between gap-4 text-xs font-semibold uppercase",
-                "tracking-[0.22em] text-[var(--primary)] dark:text-[#7FA3FF]"
+                "tracking-[0.22em] text-[var(--primary)]"
               )}
             >
               <span>{project.category}</span>
               <span
                 className={cn(
                   "rounded-full border border-[var(--primary)]/20 bg-[var(--primary-soft)]",
-                  "px-2.5 py-0.5 text-[10px] font-bold text-[var(--primary)] dark:text-[#7FA3FF]"
+                  "px-2.5 py-0.5 text-[10px] font-bold text-[var(--primary)]"
                 )}
               >
                 Featured Case Study
@@ -86,7 +87,7 @@ function TiltProjectCard({ project }: Readonly<{ project: ProjectItem }>) {
                   key={tool}
                   className={cn(
                     "rounded-full border border-[var(--border)] bg-[var(--surface-2)]",
-                    "dark:bg-[rgba(255,255,255,0.05)] px-3 py-1 text-[11px]",
+                    "dark:bg-[var(--surface-soft)] px-3 py-1 text-[11px]",
                     "font-medium text-[var(--text)]"
                   )}
                 >
@@ -99,13 +100,13 @@ function TiltProjectCard({ project }: Readonly<{ project: ProjectItem }>) {
           <div
             className={cn(
               "mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]/60",
-              "dark:bg-[rgba(255,255,255,0.03)] p-4 text-sm"
+              "dark:bg-[var(--surface-subtle)] p-4 text-sm"
             )}
           >
             <span
               className={cn(
                 "block text-[10px] font-mono font-bold uppercase tracking-[0.2em]",
-                "text-[var(--primary)] dark:text-[var(--accent-soft)]"
+                "text-[var(--primary)]"
               )}
             >
               Impact &amp; Outcome
@@ -134,7 +135,7 @@ function TiltProjectCard({ project }: Readonly<{ project: ProjectItem }>) {
             )}
           >
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--primary)] dark:text-[#7FA3FF]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--primary)]">
                 Lihat Case Study <ExternalLink className="h-3.5 w-3.5" />
               </span>
               <p className="text-xs text-[var(--text-muted)]">{project.role}</p>
@@ -156,6 +157,7 @@ function MiniTiltProjectCard({ project }: Readonly<{ project: ProjectItem }>) {
       className={cn(
         "flex flex-col justify-between rounded-2xl p-6 md:rounded-3xl md:p-6",
         "transition-all duration-300 hover:-translate-y-1",
+        "hover:border-[var(--glass-border-hover)]",
         "hover:[box-shadow:var(--glass-highlight),var(--glass-shadow-hover)]"
       )}
     >
@@ -163,7 +165,7 @@ function MiniTiltProjectCard({ project }: Readonly<{ project: ProjectItem }>) {
         <div
           className={cn(
             "flex items-center justify-between gap-4 text-xs font-semibold uppercase",
-            "tracking-[0.22em] text-[var(--primary)] dark:text-[#7FA3FF]"
+            "tracking-[0.22em] text-[var(--primary)]"
           )}
         >
           <span>{project.category}</span>
@@ -186,7 +188,7 @@ function MiniTiltProjectCard({ project }: Readonly<{ project: ProjectItem }>) {
               key={tool}
               className={cn(
                 "rounded-full border border-[var(--border)] bg-[var(--surface-2)]",
-                "dark:bg-[rgba(255,255,255,0.05)] px-2.5 py-0.5 text-[11px]",
+                "dark:bg-[var(--surface-soft)] px-2.5 py-0.5 text-[11px]",
                 "font-medium text-[var(--text)]"
               )}
             >
@@ -197,7 +199,7 @@ function MiniTiltProjectCard({ project }: Readonly<{ project: ProjectItem }>) {
         <div
           className={cn(
             "rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/60",
-            "dark:bg-[rgba(255,255,255,0.03)] px-3.5 py-2 text-xs",
+            "dark:bg-[var(--surface-subtle)] px-3.5 py-2 text-xs",
             "text-[var(--text-muted)]"
           )}
         >

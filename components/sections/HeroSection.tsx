@@ -41,7 +41,7 @@ export function HeroSection() {
                   <text
                     className={cn(
                       "text-[9.5px] font-mono font-bold uppercase tracking-[0.18em]",
-                      "fill-[var(--text-muted)] dark:fill-[var(--accent-soft)]"
+                      "fill-[var(--text-muted)] dark:fill-[var(--primary)]"
                     )}
                   >
                     <textPath href="#circlePath">
@@ -53,7 +53,7 @@ export function HeroSection() {
               <span
                 className={cn(
                   "h-3 w-3 rounded-full bg-[var(--accent)] ring-4 ring-[var(--accent-pale)]",
-                  "dark:shadow-[0_0_12px_var(--accent)]"
+                  "dark:bg-[var(--primary)] dark:ring-[var(--primary-soft)]"
                 )}
               />
             </div>
@@ -62,12 +62,12 @@ export function HeroSection() {
               className={cn(
                 "inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)]",
                 "bg-[var(--glass-bg)] px-3.5 py-1.5 text-xs font-semibold uppercase",
-                "tracking-[0.2em] text-[var(--primary)] dark:text-[var(--accent-soft)]",
+                "tracking-[0.2em] text-[var(--primary)]",
                 "[box-shadow:var(--glass-highlight),var(--glass-shadow)] backdrop-blur-md"
               )}
             >
               <span
-                className="h-2 w-2 rounded-full bg-[var(--primary)] dark:bg-[var(--accent)]"
+                className="h-2 w-2 rounded-full bg-[var(--primary)]"
                 aria-hidden="true"
               />
               <span>{HERO_CONTENT.badge}</span>
@@ -85,9 +85,7 @@ export function HeroSection() {
               <span
                 className={cn(
                   "mt-2 block font-serif italic font-normal text-3xl sm:text-4xl",
-                  "lg:text-5xl text-[var(--primary)] dark:bg-gradient-to-r",
-                  "dark:from-[#5B8CFF] dark:to-[#C4B5FD] dark:bg-clip-text",
-                  "dark:text-transparent"
+                  "lg:text-5xl text-[var(--primary)]"
                 )}
               >
                 Data Scientist &amp; UI/UX Designer
@@ -102,9 +100,8 @@ export function HeroSection() {
             <MagneticButton
               href={HERO_CONTENT.ctaPrimary.href}
               className={cn(
-                "rounded-full bg-[var(--primary)] px-7 py-3.5 text-sm font-bold text-white",
-                "shadow-[0_12px_28px_rgba(36,87,214,0.3)]",
-                "dark:shadow-[0_10px_25px_rgba(91,140,255,0.35)]",
+                "rounded-full bg-[var(--primary)] px-7 py-3.5 text-sm font-bold text-[var(--text-on-primary)]",
+                "shadow-[var(--hero-button-shadow)]",
                 "hover:bg-[var(--primary-hover)]"
               )}
             >
@@ -131,7 +128,7 @@ export function HeroSection() {
                 "bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium shadow-2xs"
               )}
             >
-              <MapPin className="h-3.5 w-3.5 text-[var(--primary)] dark:text-[var(--accent-soft)]" />{" "}
+              <MapPin className="h-3.5 w-3.5 text-[var(--primary)]" />{" "}
               {HERO_CONTENT.location}
             </span>
             <span
@@ -172,19 +169,18 @@ export function HeroSection() {
                 "absolute -bottom-10 -left-4 z-30 whitespace-nowrap rounded-2xl",
                 "border border-[var(--glass-border)] bg-[var(--glass-bg-strong)] p-3.5",
                 "[box-shadow:var(--glass-highlight),var(--glass-shadow)]",
-                "dark:[box-shadow:var(--glass-highlight),0_12px_28px_rgba(0,0,0,0.65),0_0_20px_rgba(167,139,250,0.15)]",
                 "backdrop-blur-md sm:-left-8"
               )}
             >
               <div className="flex items-center gap-3">
                 <div className="flex h-7 items-end gap-1">
-                  <span className="h-3 w-1.5 animate-pulse rounded-full bg-[var(--accent)]" />
+                  <span className="h-3 w-1.5 animate-pulse rounded-full bg-[var(--accent)] dark:bg-[var(--text-muted)]" />
                   <span
-                    className="h-6 w-1.5 animate-pulse rounded-full bg-[var(--accent)]"
+                    className="h-6 w-1.5 animate-pulse rounded-full bg-[var(--accent)] dark:bg-[var(--text-muted)]"
                     style={{ animationDelay: "200ms" }}
                   />
                   <span
-                    className="h-4 w-1.5 animate-pulse rounded-full bg-[var(--accent-soft)]"
+                    className="h-4 w-1.5 animate-pulse rounded-full bg-[var(--accent-soft)] dark:bg-[var(--text-muted)]"
                     style={{ animationDelay: "400ms" }}
                   />
                   <span
@@ -192,7 +188,7 @@ export function HeroSection() {
                     style={{ animationDelay: "150ms" }}
                   />
                   <span
-                    className="h-5 w-1.5 animate-pulse rounded-full bg-[var(--accent)]"
+                    className="h-5 w-1.5 animate-pulse rounded-full bg-[var(--accent)] dark:bg-[var(--text-muted)]"
                     style={{ animationDelay: "300ms" }}
                   />
                 </div>
@@ -200,7 +196,7 @@ export function HeroSection() {
                   <span
                     className={cn(
                       "block text-[10px] font-mono font-bold uppercase tracking-wider",
-                      "text-[var(--primary)] dark:text-[var(--accent-soft)]"
+                      "text-[var(--primary)]"
                     )}
                   >
                     Insight Engine

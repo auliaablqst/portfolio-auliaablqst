@@ -64,7 +64,7 @@ export function CustomCursor() {
     <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden" aria-hidden="true">
       {/* Outer Spring Ring */}
       <motion.div
-        className="fixed left-0 top-0 rounded-full border border-[var(--primary)]/40 [box-shadow:0_0_12px_rgba(36,87,214,0.18)]"
+        className="fixed left-0 top-0 rounded-full border border-[var(--cursor-border)] [box-shadow:var(--cursor-shadow)]"
         style={{
           x: cursorX,
           y: cursorY,
@@ -74,7 +74,7 @@ export function CustomCursor() {
         animate={{
           width: isHovered ? 40 : 26,
           height: isHovered ? 40 : 26,
-          borderColor: isHovered ? "var(--primary)" : "rgba(36, 87, 214, 0.4)",
+          borderColor: isHovered ? "var(--primary)" : "var(--cursor-border)",
         }}
         transition={{ duration: 0.15 }}
       />
